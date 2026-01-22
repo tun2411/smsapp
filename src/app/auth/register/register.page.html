@@ -1,0 +1,136 @@
+<ion-content class="register-content" [fullscreen]="true">
+  <div class="register-container">
+    <!-- Background decoration -->
+    <div class="bg-decoration">
+      <div class="circle circle-1"></div>
+      <div class="circle circle-2"></div>
+      <div class="circle circle-3"></div>
+    </div>
+
+    <!-- Register Card -->
+    <div class="register-card">
+      <!-- Header -->
+      <div class="register-header">
+        <div class="logo-container">
+          <ion-icon name="person-add" class="logo-icon"></ion-icon>
+        </div>
+        <h1 class="app-title">Tạo tài khoản</h1>
+        <p class="app-subtitle">Đăng ký để sử dụng SMS Gateway</p>
+      </div>
+
+      <!-- Register Form -->
+      <form class="register-form" (ngSubmit)="onRegister()">
+        <!-- Full Name Field -->
+        <div class="form-group">
+          <label class="form-label">Họ và tên</label>
+          <div class="input-wrapper">
+            <ion-icon name="person-outline" class="input-icon"></ion-icon>
+            <ion-input
+              type="text"
+              [(ngModel)]="registerData.fullName"
+              name="fullName"
+              placeholder="Nhập họ và tên"
+              class="custom-input"
+              [clearInput]="true"
+            ></ion-input>
+          </div>
+        </div>
+
+        <!-- Username Field -->
+        <div class="form-group">
+          <label class="form-label">Tên đăng nhập</label>
+          <div class="input-wrapper">
+            <ion-icon name="at-outline" class="input-icon"></ion-icon>
+            <ion-input
+              type="text"
+              [(ngModel)]="registerData.username"
+              name="username"
+              placeholder="Nhập tên đăng nhập"
+              class="custom-input"
+              [clearInput]="true"
+            ></ion-input>
+          </div>
+        </div>
+
+        <!-- Email Field -->
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <div class="input-wrapper">
+            <ion-icon name="mail-outline" class="input-icon"></ion-icon>
+            <ion-input
+              type="email"
+              [(ngModel)]="registerData.email"
+              name="email"
+              placeholder="Nhập địa chỉ email"
+              class="custom-input"
+              [clearInput]="true"
+            ></ion-input>
+          </div>
+        </div>
+
+        <!-- Password Field -->
+        <div class="form-group">
+          <label class="form-label">Mật khẩu</label>
+          <div class="input-wrapper">
+            <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+            <ion-input
+              [type]="showPassword ? 'text' : 'password'"
+              [(ngModel)]="registerData.password"
+              name="password"
+              placeholder="Nhập mật khẩu (ít nhất 6 ký tự)"
+              class="custom-input"
+            ></ion-input>
+            <ion-icon
+              [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"
+              class="toggle-password"
+              (click)="togglePasswordVisibility()"
+            ></ion-icon>
+          </div>
+        </div>
+
+        <!-- Confirm Password Field -->
+        <div class="form-group">
+          <label class="form-label">Xác nhận mật khẩu</label>
+          <div class="input-wrapper">
+            <ion-icon name="shield-checkmark-outline" class="input-icon"></ion-icon>
+            <ion-input
+              [type]="showConfirmPassword ? 'text' : 'password'"
+              [(ngModel)]="confirmPassword"
+              name="confirmPassword"
+              placeholder="Nhập lại mật khẩu"
+              class="custom-input"
+            ></ion-input>
+            <ion-icon
+              [name]="showConfirmPassword ? 'eye-off-outline' : 'eye-outline'"
+              class="toggle-password"
+              (click)="toggleConfirmPasswordVisibility()"
+            ></ion-icon>
+          </div>
+        </div>
+
+        <!-- Terms & Conditions -->
+        <div class="terms-checkbox">
+          <ion-checkbox mode="md"></ion-checkbox>
+          <span>Tôi đồng ý với <a href="#">Điều khoản sử dụng</a> và <a href="#">Chính sách bảo mật</a></span>
+        </div>
+
+        <!-- Register Button -->
+        <ion-button
+          type="submit"
+          expand="block"
+          class="register-button"
+          [disabled]="isLoading"
+        >
+          <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+          Đăng ký
+        </ion-button>
+      </form>
+
+      <!-- Login Link -->
+      <div class="login-link">
+        <span>Đã có tài khoản?</span>
+        <a (click)="goToLogin()">Đăng nhập</a>
+      </div>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "363357681342",
+    "project_id": "sms-gateway-realestate",
+    "storage_bucket": "sms-gateway-realestate.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:363357681342:android:4aeb2757d7aebd87e110ef",
+        "android_client_info": {
+          "package_name": "io.ionic.starter"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCAtOS_Bzfo-9HXbCLg0TYx1qTSXZjo5GE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

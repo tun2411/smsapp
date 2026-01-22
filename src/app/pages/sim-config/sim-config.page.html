@@ -1,0 +1,101 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Cấu hình Gateway</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <!-- Hiển thị thông tin SIM đang hoạt động -->
+  <ion-card *ngIf="activeSim && gatewayRunning" color="success">
+    <ion-card-header>
+      <ion-card-subtitle>
+        <ion-icon name="checkmark-circle"></ion-icon>
+        SIM gửi tin chính
+      </ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <h2>{{ activeSim.carrierName }}</h2>
+      <p>Khe {{ activeSim.slotIndex }} • {{ activeSim.carrierName }}</p>
+      <p *ngIf="activeSim.phoneNumber">{{ activeSim.phoneNumber }}</p>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Hướng dẫn nếu chưa có SIM nào hoạt động -->
+  <ion-card *ngIf="!gatewayRunning && sims.length > 0" color="light">
+    <ion-card-content>
+      <p class="ion-text-center">
+        <ion-icon name="information-circle" size="large"></ion-icon>
+      </p>
+      <p class="ion-text-center">
+        Chọn 1 SIM để làm SIM gửi tin chính, sau đó nhấn "Start Gateway"
+      </p>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Danh sách SIM với Radio Button -->
+  <ion-list *ngIf="sims.length > 0">
+    <ion-list-header>
+      <ion-label>Danh sách SIM trong máy</ion-label>
+    </ion-list-header>
+
+    <ion-radio-group [(ngModel)]="selectedSimSlot" (ionChange)="onSimRadioChange($event.detail.value)">
+      <ion-item *ngFor="let sim of sims" [disabled]="gatewayRunning">
+        <ion-radio slot="start" [value]="sim.slotIndex"></ion-radio>
+        <ion-label>
+          <h2>{{ sim.carrierName }}</h2>
+          <p>Khe {{ sim.slotIndex }} • {{ sim.carrierName }}</p>
+          <p *ngIf="sim.phoneNumber">{{ sim.phoneNumber }}</p>
+        </ion-label>
+        
+        <!-- Badge hiển thị SIM đang hoạt động -->
+        <ion-badge 
+          *ngIf="sim.slotIndex === activeSim?.slotIndex && gatewayRunning" 
+          color="success" 
+          slot="end">
+          Đang hoạt động
+        </ion-badge>
+      </ion-item>
+    </ion-radio-group>
+  </ion-list>
+
+  <!-- Thông báo nếu không phát hiện SIM -->
+  <ion-card *ngIf="sims.length === 0" color="warning">
+    <ion-card-header>
+      <ion-card-title>Không phát hiện SIM</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      Vui lòng kiểm tra lại thẻ SIM trong thiết bị.
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Nút điều khiển Gateway -->
+  <div class="ion-padding-top" *ngIf="sims.length > 0">
+    <!-- Nút Start Gateway -->
+    <ion-button 
+      *ngIf="!gatewayRunning"
+      expand="block" 
+      size="large"
+      color="success"
+      [disabled]="isStartDisabled"
+      (click)="onStartGateway()">
+      <ion-icon name="play-circle" slot="start"></ion-icon>
+      Start Gateway
+    </ion-button>
+
+    <!-- Nút Stop Gateway -->
+    <ion-button 
+      *ngIf="gatewayRunning"
+      expand="block" 
+      size="large"
+      color="danger"
+      (click)="onStopGateway()">
+      <ion-icon name="stop-circle" slot="start"></ion-icon>
+      Stop Gateway
+    </ion-button>
+
+    <!-- Hint text -->
+    <p class="ion-text-center ion-padding-top" *ngIf="!gatewayRunning && isStartDisabled">
+      <small class="ion-color-medium">Vui lòng chọn SIM để kích hoạt</small>
+    </p>
+  </div>
+</ion-content>

@@ -1,0 +1,34 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      SMS Gateway
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="onLogout()" color="danger">
+        <ion-icon slot="start" name="log-out-outline"></ion-icon>
+        Đăng xuất
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">SMS Gateway</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div id="container">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>SMS Gateway Dashboard</ion-card-title>
+        <ion-card-subtitle>Hệ thống đang hoạt động</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <p>Thiết bị đã được đăng ký làm SMS Gateway.</p>
+        <p>Hệ thống sẵn sàng nhận và gửi tin nhắn.</p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

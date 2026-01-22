@@ -1,0 +1,96 @@
+<ion-content class="login-content" [fullscreen]="true">
+  <div class="login-container">
+    <!-- Background decoration -->
+    <div class="bg-decoration">
+      <div class="circle circle-1"></div>
+      <div class="circle circle-2"></div>
+      <div class="circle circle-3"></div>
+    </div>
+
+    <!-- Login Card -->
+    <div class="login-card">
+      <!-- Logo & Header -->
+      <div class="login-header">
+        <div class="logo-container">
+          <ion-icon name="chatbubbles" class="logo-icon"></ion-icon>
+        </div>
+        <h1 class="app-title">SMS Gateway</h1>
+        <p class="app-subtitle">Đăng nhập để tiếp tục</p>
+      </div>
+
+      <!-- Login Form -->
+      <form class="login-form" (ngSubmit)="onLogin()">
+        <!-- Username Field -->
+        <div class="form-group">
+          <label class="form-label">Tên đăng nhập</label>
+          <div class="input-wrapper">
+            <ion-icon name="person-outline" class="input-icon"></ion-icon>
+            <ion-input
+              type="text"
+              [(ngModel)]="credentials.username"
+              name="username"
+              placeholder="Nhập tên đăng nhập"
+              class="custom-input"
+              [clearInput]="true"
+            ></ion-input>
+          </div>
+        </div>
+
+        <!-- Password Field -->
+        <div class="form-group">
+          <label class="form-label">Mật khẩu</label>
+          <div class="input-wrapper">
+            <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+            <ion-input
+              [type]="showPassword ? 'text' : 'password'"
+              [(ngModel)]="credentials.password"
+              name="password"
+              placeholder="Nhập mật khẩu"
+              class="custom-input"
+            ></ion-input>
+            <ion-icon
+              [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"
+              class="toggle-password"
+              (click)="togglePasswordVisibility()"
+            ></ion-icon>
+          </div>
+        </div>
+
+        <!-- Forgot Password Link -->
+        <div class="forgot-password">
+          <a href="#">Quên mật khẩu?</a>
+        </div>
+
+        <!-- Login Button -->
+        <ion-button
+          type="submit"
+          expand="block"
+          class="login-button"
+          [disabled]="isLoading"
+        >
+          <ion-icon name="log-in-outline" slot="start"></ion-icon>
+          Đăng nhập
+        </ion-button>
+      </form>
+
+      <!-- Divider -->
+      <div class="divider">
+        <span>hoặc</span>
+      </div>
+
+      <!-- Social Login -->
+      <div class="social-login">
+        <ion-button fill="outline" class="social-btn google-btn">
+          <ion-icon name="logo-google" slot="start"></ion-icon>
+          Google
+        </ion-button>
+      </div>
+
+      <!-- Register Link -->
+      <div class="register-link">
+        <span>Chưa có tài khoản?</span>
+        <a (click)="goToRegister()">Đăng ký ngay</a>
+      </div>
+    </div>
+  </div>
+</ion-content>
