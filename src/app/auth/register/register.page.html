@@ -20,22 +20,6 @@
 
       <!-- Register Form -->
       <form class="register-form" (ngSubmit)="onRegister()">
-        <!-- Full Name Field -->
-        <div class="form-group">
-          <label class="form-label">Họ và tên</label>
-          <div class="input-wrapper">
-            <ion-icon name="person-outline" class="input-icon"></ion-icon>
-            <ion-input
-              type="text"
-              [(ngModel)]="registerData.fullName"
-              name="fullName"
-              placeholder="Nhập họ và tên"
-              class="custom-input"
-              [clearInput]="true"
-            ></ion-input>
-          </div>
-        </div>
-
         <!-- Username Field -->
         <div class="form-group">
           <label class="form-label">Tên đăng nhập</label>
@@ -110,7 +94,11 @@
 
         <!-- Terms & Conditions -->
         <div class="terms-checkbox">
-          <ion-checkbox mode="md"></ion-checkbox>
+          <ion-checkbox 
+            mode="md" 
+            [(ngModel)]="acceptedTerms" 
+            name="terms"
+          ></ion-checkbox>
           <span>Tôi đồng ý với <a href="#">Điều khoản sử dụng</a> và <a href="#">Chính sách bảo mật</a></span>
         </div>
 
@@ -119,7 +107,7 @@
           type="submit"
           expand="block"
           class="register-button"
-          [disabled]="isLoading"
+          [disabled]="isLoading || !acceptedTerms"
         >
           <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
           Đăng ký

@@ -14,11 +14,11 @@ export class RegisterPage implements OnInit {
     registerData: RegisterRequest = {
         username: '',
         email: '',
-        password: '',
-        fullName: ''
+        password: ''
     };
 
     confirmPassword = '';
+    acceptedTerms = false;
     showPassword = false;
     showConfirmPassword = false;
     isLoading = false;
@@ -86,11 +86,6 @@ export class RegisterPage implements OnInit {
      * Validate form trước khi submit
      */
     private validateForm(): boolean {
-        if (!this.registerData.fullName.trim()) {
-            this.showToast('Vui lòng nhập họ và tên', 'warning');
-            return false;
-        }
-
         if (!this.registerData.username.trim()) {
             this.showToast('Vui lòng nhập tên đăng nhập', 'warning');
             return false;
@@ -123,6 +118,11 @@ export class RegisterPage implements OnInit {
 
         if (this.registerData.password !== this.confirmPassword) {
             this.showToast('Mật khẩu xác nhận không khớp', 'warning');
+            return false;
+        }
+
+        if (!this.acceptedTerms) {
+            this.showToast('Vui lòng đồng ý với điều khoản sử dụng', 'warning');
             return false;
         }
 

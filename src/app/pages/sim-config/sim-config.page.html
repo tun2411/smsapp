@@ -1,6 +1,12 @@
 <ion-header [translucent]="true">
   <ion-toolbar color="primary">
     <ion-title>Cấu hình Gateway</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="onLogout()" color="light">
+        <ion-icon slot="start" name="log-out-outline"></ion-icon>
+        Đăng xuất
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
